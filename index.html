@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friendship Day - A Special Journey</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', '"Inter"', '-apple-system', 'sans-serif'],
+              cursive: ['"Dancing Script"', 'cursive'],
+              handwriting: ['"Caveat"', 'cursive']
+            },
+            colors: {
+              sunflower: {
+                gold: '#FFB703',
+                yellow: '#FFD166',
+                amber: '#FF9F1C',
+                warm: '#FFE6A7',
+                brown: '#6B3410'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+      :root {
+        --bg: #14100C;
+        --sunflower-gold: #FFB703;
+        --sunflower-yellow: #FFD166;
+        --sunflower-amber: #FF9F1C;
+        --sunflower-warm: #FFE6A7;
+        --sunflower-brown: #6B3410;
+        --sunflower-glow: rgba(255, 183, 3, 0.35);
+      }
+
+      body {
+        background-color: #0B0D17;
+        color: #f1f5f9;
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Custom Styles */
+      .artistic-frame {
+        position: relative;
+        background: rgba(28, 20, 12, 0.82);
+        border: 1px solid rgba(255, 183, 3, 0.35);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 183, 3, 0.15);
+      }
+      .artistic-frame::after {
+        content: '';
+        position: absolute;
+        inset: 10px;
+        border: 1px solid rgba(255, 209, 102, 0.2);
+        pointer-events: none;
+      }
+
+      .floating-note {
+        background: rgba(36, 26, 15, 0.9);
+        border: 1px solid rgba(255, 183, 3, 0.4);
+        color: #FFE6A7;
+        backdrop-filter: blur(10px);
+      }
+
+      .sunflower-glass-card {
+        background: linear-gradient(145deg, rgba(34, 25, 15, 0.88), rgba(20, 14, 8, 0.94));
+        border: 1px solid rgba(255, 183, 3, 0.3);
+        box-shadow: 0 10px 40px -10px rgba(255, 183, 3, 0.15), inset 0 1px 0 rgba(255, 230, 167, 0.12);
+      }
+
+      .sunflower-gold-gradient {
+        background: linear-gradient(135deg, #FFB703 0%, #FFD166 50%, #FF9F1C 100%);
+      }
+
+      .sunflower-text-gradient {
+        background: linear-gradient(135deg, #FFF1C5 0%, #FFB703 50%, #FF9F1C 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-12px) rotate(1.5deg); }
+      }
+
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.4; transform: scale(1); }
+        50% { opacity: 0.75; transform: scale(1.06); }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .animate-float {
+        animation: floatSlow 6s ease-in-out infinite;
+      }
+
+      .animate-pulse-glow {
+        animation: pulseGlow 4s ease-in-out infinite;
+      }
+
+      .animate-fadeIn {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0B0D17;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e243b;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FFB703;
+      }
+    </style>
+  </head>
+  <body class="bg-[#0B0D17] text-slate-100 antialiased selection:bg-[#FF85A1]/30 selection:text-[#FF85A1] overflow-x-hidden min-h-screen relative">
+    <div id="root"></div>
+
+    <!-- Application Script -->
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+
+      // --- SVG Icons Component Suite ---
+      const Icon = ({ name, className = "w-4 h-4", ...props }) => {
+        const icons = {
+          Sparkles: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.937A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/>
+              <path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>
+            </svg>
+          ),
+          Heart: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          ),
+          Lock: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          ),
+          Key: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+            </svg>
+          ),
+          ArrowRight: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          ),
+          Stars: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          ),
+          Sliders: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>
+            </svg>
+          ),
+          RefreshCw: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>
+            </svg>
+          ),
+          Volume2: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          ),
+          VolumeX: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>
+            </svg>
+          ),
+          SkipForward: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/>
+            </svg>
+          ),
+          Quote: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 4-2 6-4 6"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 4-2 6-4 6"/>
+            </svg>
+          ),
+          ChevronLeft: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          ),
+          ChevronRight: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          ),
+          Copy: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+          ),
+          Check: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          ),
+          Mail: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          ),
+          Share2: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+            </svg>
+          ),
+          GlassWater: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M15.2 22H8.8a2 2 0 0 1-2-1.79L5 3h14l-1.8 17.21A2 2 0 0 1 15.2 22Z"/><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>
+            </svg>
+          ),
+          X: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          ),
+          Clock: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          ),
+          Save: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+            </svg>
+          ),
+          Star: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          )
+        };
+
+        return icons[name] || null;
+      };
+
+      // --- Sound Engine Class ---
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.ambientGain = null;
+          this.isPlayingAmbient = false;
+          this.timerId = null;
+          this.currentTrackIndex = 0;
+          this.tracks = [
+            {
+              name: "Golden Horizon Chords",
+              baseFreq: 220,
+              notes: [220, 277.18, 329.63, 440, 554.37, 659.25],
+              tempo: 2200
+            },
+            {
+              name: "Starlight Lullaby",
+              baseFreq: 261.63,
+              notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25],
+              tempo: 1900
+            },
+            {
+              name: "Midnight Echoes",
+              baseFreq: 196.00,
+              notes: [196.00, 246.94, 293.66, 392.00, 440.00, 493.88],
+              tempo: 2400
+            }
+          ];
+        }
+
+        initCtx() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        }
+
+        playChime(type) {
+          try {
+            this.initCtx();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            if (type === 'glass') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(1400, now);
+              osc.frequency.exponentialRampToValueAtTime(2800, now + 0.1);
+              osc.frequency.exponentialRampToValueAtTime(1200, now + 0.6);
+              gain.gain.setValueAtTime(0, now);
+              gain.gain.linearRampToValueAtTime(0.25, now + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+              osc.start(now);
+              osc.stop(now + 0.8);
+            } else if (type === 'heart') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(440, now);
+              osc.frequency.exponentialRampToValueAtTime(880, now + 0.2);
+              gain.gain.setValueAtTime(0.2, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+              osc.start(now);
+              osc.stop(now + 0.5);
+            } else if (type === 'unlock') {
+              const baseNotes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51];
+              const sparkFreqs = [1567.98, 2093.00, 2637.02];
+              
+              baseNotes.forEach((freq, i) => {
+                if (!this.ctx) return;
+                const o = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                o.type = i % 2 === 0 ? 'sine' : 'triangle';
+                const noteTime = now + i * 0.065;
+                o.frequency.setValueAtTime(freq, noteTime);
+                o.frequency.exponentialRampToValueAtTime(freq * 1.01, noteTime + 0.6);
+                g.gain.setValueAtTime(0, noteTime);
+                g.gain.linearRampToValueAtTime(0.22 - i * 0.018, noteTime + 0.04);
+                g.gain.exponentialRampToValueAtTime(0.0005, noteTime + 1.6);
+                o.connect(g);
+                g.connect(this.ctx.destination);
+                o.start(noteTime);
+                o.stop(noteTime + 1.6);
+              });
+
+              sparkFreqs.forEach((freq, i) => {
+                if (!this.ctx) return;
+                const o = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                o.type = 'sine';
+                const sparkleTime = now + 0.35 + i * 0.09;
+                o.frequency.setValueAtTime(freq, sparkleTime);
+                o.frequency.exponentialRampToValueAtTime(freq * 1.3, sparkleTime + 0.25);
+                g.gain.setValueAtTime(0, sparkleTime);
+                g.gain.linearRampToValueAtTime(0.08, sparkleTime + 0.03);
+                g.gain.exponentialRampToValueAtTime(0.0001, sparkleTime + 0.5);
+                o.connect(g);
+                g.connect(this.ctx.destination);
+                o.start(sparkleTime);
+                o.stop(sparkleTime + 0.5);
+              });
+
+              const padOsc = this.ctx.createOscillator();
+              const padGain = this.ctx.createGain();
+              padOsc.type = 'sine';
+              padOsc.frequency.setValueAtTime(130.81, now);
+              padGain.gain.setValueAtTime(0, now);
+              padGain.gain.linearRampToValueAtTime(0.18, now + 0.15);
+              padGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+              padOsc.connect(padGain);
+              padGain.connect(this.ctx.destination);
+              padOsc.start(now);
+              padOsc.stop(now + 2.0);
+            } else {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(523.25, now);
+              osc.frequency.exponentialRampToValueAtTime(1046.50, now + 0.3);
+              gain.gain.setValueAtTime(0, now);
+              gain.gain.linearRampToValueAtTime(0.2, now + 0.05);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+              osc.start(now);
+              osc.stop(now + 0.6);
+            }
+          } catch (e) {
+            console.warn("Audio Context playback error:", e);
+          }
+        }
+
+        toggleAmbient(onTrackChange) {
+          this.initCtx();
+          if (!this.ctx) return false;
+          if (this.isPlayingAmbient) {
+            this.stopAmbient();
+            return false;
+          } else {
+            this.startAmbient(onTrackChange);
+            return true;
+          }
+        }
+
+        startAmbient(onTrackChange) {
+          this.initCtx();
+          if (!this.ctx) return;
+          this.isPlayingAmbient = true;
+          const track = this.tracks[this.currentTrackIndex];
+          if (onTrackChange) onTrackChange(track.name);
+
+          const playNextNote = () => {
+            if (!this.isPlayingAmbient || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            const note1 = track.notes[Math.floor(Math.random() * track.notes.length)];
+            const note2 = track.notes[Math.floor(Math.random() * track.notes.length)];
+
+            [note1, note2].forEach((freq) => {
+              if (!this.ctx) return;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              const filter = this.ctx.createBiquadFilter();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(800, now);
+              gain.gain.setValueAtTime(0, now);
+              gain.gain.linearRampToValueAtTime(0.06, now + 0.8);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.5);
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 3.6);
+            });
+
+            this.timerId = setTimeout(playNextNote, track.tempo);
+          };
+
+          playNextNote();
+        }
+
+        stopAmbient() {
+          this.isPlayingAmbient = false;
+          if (this.timerId) {
+            clearTimeout(this.timerId);
+            this.timerId = null;
+          }
+        }
+
+        cycleTrack(onTrackChange) {
+          this.currentTrackIndex = (this.currentTrackIndex + 1) % this.tracks.length;
+          const trackName = this.tracks[this.currentTrackIndex].name;
+          if (onTrackChange) onTrackChange(trackName);
+          if (this.isPlayingAmbient) {
+            this.stopAmbient();
+            this.startAmbient(onTrackChange);
+          }
+        }
+
+        getIsPlaying() {
+          return this.isPlayingAmbient;
+        }
+
+        getCurrentTrackName() {
+          return this.tracks[this.currentTrackIndex].name;
+        }
+      }
+
+      const soundEngine = new SoundEngine();
+
+      // --- Background Stars Component ---
+      const BackgroundStars = ({ interactive = true }) => {
+        const canvasRef = useRef(null);
+
+        useEffect(() => {
+          const canvas = canvasRef.current;
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          let animationFrameId;
+          let width = (canvas.width = window.innerWidth);
+          let height = (canvas.height = window.innerHeight);
+
+          const handleResize = () => {
+            if (!canvas) return;
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+          };
+
+          window.addEventListener('resize', handleResize);
+
+          const colors = ['#D97706', '#F59E0B', '#E11D48', '#EC4899', '#B45309', '#7C3AED'];
+          const stars = [];
+          const petals = [];
+          const starCount = Math.min(Math.floor((width * height) / 9000), 120);
+          const petalCount = 25;
+
+          for (let i = 0; i < starCount; i++) {
+            const maxAlpha = Math.random() * 0.75 + 0.35;
+            stars.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              size: Math.random() * 2.5 + 0.8,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              alpha: Math.random() * maxAlpha,
+              speedY: (Math.random() - 0.5) * 0.2,
+              speedX: (Math.random() - 0.5) * 0.2,
+              pulseSpeed: Math.random() * 0.02 + 0.005,
+              maxAlpha
+            });
+          }
+
+          for (let i = 0; i < petalCount; i++) {
+            petals.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              size: Math.random() * 8 + 6,
+              rotation: Math.random() * Math.PI * 2,
+              rotSpeed: (Math.random() - 0.5) * 0.02,
+              speedY: Math.random() * 0.4 + 0.2,
+              speedX: Math.sin(Math.random() * Math.PI) * 0.3,
+              alpha: Math.random() * 0.5 + 0.3
+            });
+          }
+
+          let mouseX = width / 2;
+          let mouseY = height / 2;
+
+          const handleMouseMove = (e) => {
+            if (!interactive) return;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+          };
+
+          window.addEventListener('mousemove', handleMouseMove);
+
+          const render = () => {
+            ctx.clearRect(0, 0, width, height);
+
+            const moonGlow = ctx.createRadialGradient(
+              width * 0.85, height * 0.15, 20,
+              width * 0.85, height * 0.15, width * 0.5
+            );
+            moonGlow.addColorStop(0, 'rgba(255, 183, 3, 0.25)');
+            moonGlow.addColorStop(0.4, 'rgba(255, 209, 102, 0.12)');
+            moonGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = moonGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            const gradient1 = ctx.createRadialGradient(
+              width * 0.2 + Math.sin(Date.now() * 0.0005) * 40, height * 0.3, 10,
+              width * 0.2, height * 0.3, width * 0.4
+            );
+            gradient1.addColorStop(0, 'rgba(255, 183, 3, 0.15)');
+            gradient1.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = gradient1;
+            ctx.fillRect(0, 0, width, height);
+
+            const gradient2 = ctx.createRadialGradient(
+              width * 0.8 + Math.cos(Date.now() * 0.0004) * 40, height * 0.7, 10,
+              width * 0.8, height * 0.7, width * 0.45
+            );
+            gradient2.addColorStop(0, 'rgba(255, 133, 161, 0.12)');
+            gradient2.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = gradient2;
+            ctx.fillRect(0, 0, width, height);
+
+            stars.forEach((star) => {
+              star.y += star.speedY;
+              star.x += star.speedX;
+              if (star.y < 0) star.y = height;
+              if (star.y > height) star.y = 0;
+              if (star.x < 0) star.x = width;
+              if (star.x > width) star.x = 0;
+
+              star.alpha += star.pulseSpeed;
+              if (star.alpha > star.maxAlpha || star.alpha < 0.1) {
+                star.pulseSpeed = -star.pulseSpeed;
+              }
+
+              const dx = (mouseX - width / 2) * 0.015;
+              const dy = (mouseY - height / 2) * 0.015;
+
+              ctx.save();
+              ctx.globalAlpha = Math.max(0.1, Math.min(1, star.alpha));
+              ctx.fillStyle = star.color;
+              ctx.beginPath();
+              ctx.arc(star.x + dx, star.y + dy, star.size, 0, Math.PI * 2);
+              ctx.fill();
+              if (star.size > 1.8) {
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = star.color;
+              }
+              ctx.restore();
+            });
+
+            petals.forEach((petal) => {
+              petal.y += petal.speedY;
+              petal.x += petal.speedX + Math.sin(Date.now() * 0.001 + petal.y * 0.01) * 0.2;
+              petal.rotation += petal.rotSpeed;
+              if (petal.y > height + 20) {
+                petal.y = -20;
+                petal.x = Math.random() * width;
+              }
+              if (petal.x < -20) petal.x = width + 20;
+              if (petal.x > width + 20) petal.x = -20;
+
+              ctx.save();
+              ctx.translate(petal.x, petal.y);
+              ctx.rotate(petal.rotation);
+              ctx.globalAlpha = petal.alpha;
+              ctx.beginPath();
+              ctx.fillStyle = '#FFB703';
+              ctx.ellipse(0, 0, petal.size, petal.size / 2.5, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+
+            animationFrameId = requestAnimationFrame(render);
+          };
+
+          render();
+
+          return () => {
+            window.removeEventListener('resize', handleResize);
+            window.removeEventListener('mousemove', handleMouseMove);
+            cancelAnimationFrame(animationFrameId);
+          };
+        }, [interactive]);
+
+        return (
+          <canvas
+            ref={canvasRef}
+            className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-1000"
+          />
+        );
+      };
+
+      // --- Sunflower Moon Component ---
+      const SunflowerMoon = () => {
+        return (
+          <div className="fixed top-6 right-4 sm:top-10 sm:right-12 md:right-20 z-0 pointer-events-none select-none opacity-85 sm:opacity-95 transition-all duration-700">
+            <div className="relative w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] md:w-[420px] md:h-[420px] flex items-center justify-center animate-float">
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#FFB703]/35 via-[#FFD166]/20 to-[#FF85A1]/15 blur-3xl animate-pulse-glow" />
+              <div className="absolute inset-4 rounded-full border border-[#FFB703]/25 animate-spin" style={{ animationDuration: '60s' }} />
+              <div className="absolute inset-8 rounded-full border border-dashed border-[#FFD166]/30 animate-spin" style={{ animationDuration: '40s', animationDirection: 'reverse' }} />
+              
+              <svg viewBox="0 0 300 300" className="absolute inset-0 w-full h-full animate-spin" style={{ animationDuration: '90s' }}>
+                <defs>
+                  <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FFB703" stopOpacity="0.8" />
+                    <stop offset="50%" stopColor="#FFD166" stopOpacity="0.5" />
+                    <stop offset="100%" stopColor="#FF9F1C" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                {Array.from({ length: 24 }).map((_, i) => {
+                  const angle = (i * 360) / 24;
+                  return (
+                    <g key={i} transform={`rotate(${angle} 150 150)`}>
+                      <ellipse cx="150" cy="22" rx="4.5" ry="18" fill="url(#petalGrad)" />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              <div className="relative w-[180px] h-[180px] sm:w-[260px] sm:h-[260px] md:w-[310px] md:h-[310px] rounded-full overflow-hidden shadow-[0_0_60px_rgba(255,183,3,0.45)] border-2 border-[#FFB703]/60 group bg-[#1a120b] flex items-center justify-center">
+                <svg viewBox="0 0 200 200" className="w-full h-full p-4">
+                  <circle cx="100" cy="100" r="70" fill="#24170c" stroke="#FFB703" strokeWidth="2" />
+                  <circle cx="100" cy="100" r="45" fill="#6B3410" />
+                  {Array.from({ length: 32 }).map((_, i) => {
+                    const angle = (i * 360) / 32;
+                    return (
+                      <ellipse key={i} cx="100" cy="35" rx="6" ry="25" fill="#FFB703" opacity="0.9" transform={`rotate(${angle} 100 100)`} />
+                    );
+                  })}
+                  <circle cx="100" cy="100" r="30" fill="#422006" />
+                </svg>
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#0E0B06]/40 via-transparent to-[#FFB703]/20 mix-blend-overlay" />
+              </div>
+
+              <div className="absolute top-4 left-6 w-2 h-2 rounded-full bg-[#FFE6A7] animate-ping" style={{ animationDuration: '3s' }} />
+              <div className="absolute bottom-10 right-8 w-2.5 h-2.5 rounded-full bg-[#FFB703] animate-ping" style={{ animationDuration: '4s', animationDelay: '1s' }} />
+              <div className="absolute top-1/3 right-4 w-1.5 h-1.5 rounded-full bg-[#FFD166] animate-pulse" />
+            </div>
+          </div>
+        );
+      };
+
+      // --- Navigation Header Component ---
+      const NavigationHeader = ({ unlocked, onLock, onOpenModal, personalization, activeSection, onNavigate }) => {
+        return (
+          <header className="fixed top-0 left-0 right-0 z-40 px-4 py-3 bg-[#16110B]/85 backdrop-blur-md border-b border-[#3A2914] shadow-lg transition-all">
+            <div className="max-w-6xl mx-auto flex items-center justify-between">
+              <div onClick={() => onNavigate('top')} className="flex items-center gap-2 cursor-pointer group">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FFB703] to-[#FFD166] p-0.5 shadow-md shadow-[#FFB703]/20 group-hover:scale-105 transition-transform">
+                  <div className="w-full h-full bg-[#1F170C] rounded-full flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none">
+                      <circle cx="12" cy="4" r="2.2" fill="#FFB703" />
+                      <circle cx="12" cy="20" r="2.2" fill="#FFB703" />
+                      <circle cx="4" cy="12" r="2.2" fill="#FFB703" />
+                      <circle cx="20" cy="12" r="2.2" fill="#FFB703" />
+                      <circle cx="6.34" cy="6.34" r="2.2" fill="#FFD166" />
+                      <circle cx="17.66" cy="17.66" r="2.2" fill="#FFD166" />
+                      <circle cx="6.34" cy="17.66" r="2.2" fill="#FFD166" />
+                      <circle cx="17.66" cy="6.34" r="2.2" fill="#FFD166" />
+                      <circle cx="12" cy="12" r="5.5" fill="#FFB703" />
+                      <circle cx="12" cy="12" r="3.5" fill="#6B3410" />
+                    </svg>
+                  </div>
+                </div>
+                <div className="flex flex-col text-left">
+                  <span className="text-sm font-serif font-bold text-amber-100 tracking-tight group-hover:text-[#FFB703] transition-colors">
+                    Friendship Day
+                  </span>
+                  <span className="text-[10px] text-amber-200/70 font-sans font-medium">
+                    For My Girl
+                  </span>
+                </div>
+              </div>
+
+              {unlocked && (
+                <nav className="hidden md:flex items-center gap-1 bg-[#1F170C] p-1 rounded-full border border-[#3A2914]">
+                  {[
+                    { id: 'quotes', label: 'Promises' },
+                    { id: 'finale', label: 'Flowers & Roses' }
+                  ].map((nav) => (
+                    <button
+                      key={nav.id}
+                      onClick={() => {
+                        soundEngine.playChime('glass');
+                        onNavigate(nav.id);
+                      }}
+                      className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all ${
+                        activeSection === nav.id
+                          ? 'bg-[#FFB703] text-slate-950 font-bold shadow-xs'
+                          : 'text-amber-200/70 hover:text-amber-100'
+                      }`}
+                    >
+                      {nav.label}
+                    </button>
+                  ))}
+                </nav>
+              )}
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={onOpenModal}
+                  className="px-3 py-1.5 rounded-full bg-[#261B0E] border border-[#3A2914] hover:border-[#FFB703]/50 text-amber-100 hover:text-white text-xs font-medium flex items-center gap-1.5 transition-all shadow-xs"
+                  title="Personalize Names"
+                >
+                  <Icon name="Sliders" className="w-3.5 h-3.5 text-[#FFB703]" />
+                  <span className="hidden sm:inline">Personalize</span>
+                </button>
+                {unlocked && (
+                  <button
+                    onClick={onLock}
+                    className="px-3 py-1.5 rounded-full bg-[#261B0E] border border-[#3A2914] hover:border-[#FFB703]/50 text-amber-200/70 hover:text-amber-100 text-xs font-medium flex items-center gap-1 transition-all shadow-xs"
+                    title="Re-lock Card Cover"
+                  >
+                    <Icon name="RefreshCw" className="w-3 h-3 text-[#FFB703]" />
+                    <span className="hidden sm:inline">Cover</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </header>
+        );
+      };
+
+      // --- Cover Screen Component ---
+      const CoverScreen = ({ onUnlock, personalization, onOpenPersonalizeModal }) => {
+        const handleUnlockClick = () => {
+          soundEngine.playChime('unlock');
+          onUnlock();
+        };
+
+        return (
+          <div className="min-h-screen w-full flex flex-col items-center justify-center relative px-4 py-12 text-center overflow-hidden">
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-gradient-to-tr from-[#FFB703]/25 via-[#FFD166]/15 to-[#FF9F1C]/10 rounded-full blur-[100px] pointer-events-none animate-pulse-glow" />
+
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#241A0F]/90 border border-[#FFB703]/40 text-[#FFB703] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-6 shadow-lg shadow-[#FFB703]/10 backdrop-blur-md relative z-10">
+              <Icon name="Sparkles" className="w-4 h-4 text-[#FFB703] animate-spin" style={{ animationDuration: '4s' }} />
+              <span>Sunflower Golden Friendship Artifact</span>
+            </div>
+
+            <div className="max-w-3xl mx-auto space-y-4 mb-8 z-10">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif font-light text-slate-100 tracking-tight leading-tight">
+                In The Crowd Of Flowers, <br />
+                <span className="font-serif italic sunflower-text-gradient underline decoration-[#FFB703]/60 decoration-wavy underline-offset-8">
+                  A sunflower Saved me.
+                </span>
+              </h1>
+              <p className="text-base sm:text-xl text-slate-300 font-sans font-light max-w-xl mx-auto leading-relaxed pt-2">
+                Dedicated to{' '}
+                <span className="text-[#FFB703] font-bold font-serif text-xl sm:text-2xl">
+                  {personalization.friendName}
+                </span>
+                {personalization.nickname ? (
+                  <span className="text-amber-200 font-handwriting text-2xl sm:text-3xl block mt-1 tracking-wide">
+                    "{personalization.nickname}"
+                  </span>
+                ) : null}
+              </p>
+            </div>
+
+            <div className="my-6 relative group cursor-pointer" onClick={handleUnlockClick}>
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FFB703] via-[#FFD166] to-[#FF9F1C] blur-xl opacity-60 group-hover:opacity-95 transition-opacity duration-500 animate-pulse" />
+              <button
+                className="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#1F170C] border-2 border-[#FFB703]/80 flex flex-col items-center justify-center gap-2 text-[#FFB703] shadow-2xl transition-all duration-300 group-hover:scale-105 group-hover:border-[#FFD166] group-hover:text-[#FFD166]"
+                aria-label="Unlock special memory journey"
+              >
+                <div className="relative">
+                  <svg viewBox="0 0 24 24" className="w-9 h-9 sm:w-11 sm:h-11 animate-bounce drop-shadow-[0_0_8px_rgba(255,183,3,0.6)]" fill="none">
+                    <circle cx="12" cy="4" r="2.2" fill="#FFB703" />
+                    <circle cx="12" cy="20" r="2.2" fill="#FFB703" />
+                    <circle cx="4" cy="12" r="2.2" fill="#FFB703" />
+                    <circle cx="20" cy="12" r="2.2" fill="#FFB703" />
+                    <circle cx="6.34" cy="6.34" r="2.2" fill="#FFD166" />
+                    <circle cx="17.66" cy="17.66" r="2.2" fill="#FFD166" />
+                    <circle cx="6.34" cy="17.66" r="2.2" fill="#FFD166" />
+                    <circle cx="17.66" cy="6.34" r="2.2" fill="#FFD166" />
+                    <circle cx="12" cy="12" r="5.5" fill="#FFB703" />
+                    <circle cx="12" cy="12" r="4" fill="#6B3410" stroke="#FFD166" strokeWidth="0.8" />
+                    <circle cx="12" cy="12" r="2" fill="#422006" />
+                  </svg>
+                  <Icon name="Sparkles" className="w-4 h-4 text-[#FFE6A7] absolute -top-1 -right-1" />
+                </div>
+                <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase font-sans text-amber-100">
+                  Tap to Unlock
+                </span>
+              </button>
+              <div className="mt-4 flex items-center justify-center gap-1.5 text-amber-200/80 text-xs sm:text-sm font-medium animate-pulse">
+                <Icon name="Key" className="w-4 h-4 text-[#FFB703]" />
+                <span>Unlock a special memory...</span>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 z-10">
+              <button
+                onClick={handleUnlockClick}
+                className="px-6 py-3 rounded-full bg-gradient-to-r from-[#FFB703] via-[#FFD166] to-[#FF9F1C] text-slate-950 font-bold font-sans text-sm sm:text-base flex items-center gap-2 shadow-xl shadow-[#FFB703]/25 hover:brightness-110 transition-all hover:scale-105"
+              >
+                <span>Begin Our Journey</span>
+                <Icon name="ArrowRight" className="w-4 h-4" />
+              </button>
+              <button
+                onClick={onOpenPersonalizeModal}
+                className="px-5 py-3 rounded-full bg-[#241A0F] border border-[#3A2914] text-amber-100 hover:text-white font-sans text-xs sm:text-sm flex items-center gap-2 hover:border-[#FFB703]/60 transition-all shadow-lg font-medium"
+              >
+                <Icon name="Stars" className="w-4 h-4 text-[#FFB703]" />
+                <span>Personalize Names & Letter</span>
+              </button>
+            </div>
+
+            <div className="mt-12 max-w-lg px-6 py-4 rounded-2xl sunflower-glass-card text-[#FFE6A7] text-xs sm:text-sm font-serif italic text-center shadow-lg">
+              "The peace of my life I had with you."
+            </div>
+          </div>
+        );
+      };
+
+      // --- Narrative Quotes Component ---
+      const NarrativeQuotes = ({ personalization }) => {
+        const [activeIndex, setActiveIndex] = useState(0);
+        const [copiedIndex, setCopiedIndex] = useState(null);
+
+        const quotes = [
+          {
+            id: 1,
+            text: "Getting lost in a sweet book with you feels like finding home every page turns softer, every line carries warmth, and your caring presence is my favorite sanctuary.",
+            subtext: "Like discovering an enchanted library, reading life's chapters next to you fills every quiet moment with peace.",
+            tag: "Cozy Book Sanctuary",
+            accentColor: "#FFB703"
+          },
+          {
+            id: 2,
+            text: "You are the sweetest note tucked inside my favorite story, the gentle peace I return to whenever the world gets too loud.",
+            subtext: "Like a golden bookmark keeping our place in time, my care for you stays forever held in love.",
+            tag: "Bookmarked Heart",
+            accentColor: "#FFD166"
+          },
+          {
+            id: 3,
+            text: "In the quiet magic of reading together, every line written with you becomes my favorite chapter, filled with sweetness, endless care, and gentle smiles.",
+            subtext: "Bound like a timeless, classic book, our bond holds a warmth that no distance or storm can ever fade.",
+            tag: "Enchanted Reading Memories",
+            accentColor: "#FF9F1C"
+          },
+          {
+            id: 4,
+            text: "With you, reading isn't just about words on a page it's about the soft candlelight, warm tea, shared blankets, and a heart full of sweet, loving care.",
+            subtext: "To my forever partner, who turns every story into a cozy home filled with deep peace and endless affection.",
+            tag: "Sweet Candlelight Chapters",
+            accentColor: "#FFE6A7"
+          }
+        ];
+
+        const handleNext = () => {
+          soundEngine.playChime('glass');
+          setActiveIndex((prev) => (prev + 1) % quotes.length);
+        };
+
+        const handlePrev = () => {
+          soundEngine.playChime('glass');
+          setActiveIndex((prev) => (prev - 1 + quotes.length) % quotes.length);
+        };
+
+        const handleCopy = (index, text) => {
+          soundEngine.playChime('magic');
+          navigator.clipboard.writeText(`"${text}" - Dedicated to ${personalization.friendName}`);
+          setCopiedIndex(index);
+          setTimeout(() => setCopiedIndex(null), 2000);
+        };
+
+        const activeQuote = quotes[activeIndex];
+
+        return (
+          <section className="py-12 sm:py-20 px-4 max-w-5xl mx-auto text-center relative z-10">
+            <div className="space-y-3 mb-12">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#241A0F] border border-[#FFB703]/40 text-[#FFB703] text-xs font-semibold uppercase tracking-widest">
+                <Icon name="Sparkles" className="w-3.5 h-3.5 text-[#FFB703]" />
+                <span>Sweet Bookish Promises</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-serif font-bold text-slate-100">
+                Chapters of Love & Reading
+              </h2>
+              <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto font-sans">
+                Four sweet, loving quotes celebrating cozy books, reading together, and timeless care.
+              </p>
+            </div>
+
+            <div className="relative max-w-3xl mx-auto">
+              <div
+                className="absolute inset-0 rounded-3xl blur-2xl opacity-30 transition-all duration-700"
+                style={{ backgroundColor: activeQuote.accentColor }}
+              />
+              <div className="relative sunflower-glass-card rounded-3xl p-8 sm:p-14 shadow-2xl backdrop-blur-xl flex flex-col items-center min-h-[340px] justify-between transition-all duration-500">
+                <div className="w-full flex items-center justify-between border-b border-[#FFB703]/20 pb-4 mb-6">
+                  <span
+                    className="text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#241A0F] border border-[#FFB703]/40 shadow-md flex items-center gap-1.5"
+                    style={{ color: activeQuote.accentColor }}
+                  >
+                    <span>Promise 0{activeQuote.id} - {activeQuote.tag}</span>
+                  </span>
+                  <button
+                    onClick={() => handleCopy(activeIndex, activeQuote.text)}
+                    className="flex items-center gap-1.5 text-xs text-amber-100 px-3 py-1.5 rounded-lg bg-[#241A0F] border border-[#3A2914] hover:border-[#FFB703]/60 transition-all shadow-xs"
+                    title="Copy quote to clipboard"
+                  >
+                    {copiedIndex === activeIndex ? (
+                      <>
+                        <Icon name="Check" className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-400 font-medium">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Icon name="Copy" className="w-3.5 h-3.5 text-[#FFB703]" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="space-y-6 my-auto">
+                  <Icon name="Quote" className="w-10 h-10 sm:w-12 sm:h-12 text-[#FFB703]/40 mx-auto transform -scale-x-100" />
+                  <p className="text-2xl sm:text-4xl font-serif font-medium leading-relaxed text-[#FFE6A7] italic px-2">
+                    "{activeQuote.text}"
+                  </p>
+                  <p className="text-sm sm:text-base text-slate-300 font-sans font-light">
+                    {activeQuote.subtext}
+                  </p>
+                </div>
+
+                <div className="w-full pt-6 mt-6 border-t border-[#FFB703]/20 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-2">
+                  <span className="font-cursive text-xl text-[#FFB703] font-bold">
+                    Dedicated to {personalization.friendName} - From {personalization.senderName && personalization.senderName !== 'Mohid' ? personalization.senderName : 'Dua'}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {quotes.map((q, idx) => (
+                      <button
+                        key={q.id}
+                        onClick={() => {
+                          soundEngine.playChime('glass');
+                          setActiveIndex(idx);
+                        }}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          idx === activeIndex
+                            ? 'w-8 bg-gradient-to-r from-[#FFB703] to-[#FF85A1]'
+                            : 'w-2 bg-[#3A2914] hover:bg-[#5C4220]'
+                        }`}
+                        aria-label={`Go to quote ${q.id}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onClick={handlePrev}
+                className="absolute top-1/2 -left-4 sm:-left-6 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1C150C] border border-[#3A2914] text-slate-200 hover:text-white flex items-center justify-center shadow-xl hover:scale-110 hover:border-[#FFB703]/60 transition-all z-20"
+                aria-label="Previous Quote"
+              >
+                <Icon name="ChevronLeft" className="w-6 h-6" />
+              </button>
+              <button
+                onClick={handleNext}
+                className="absolute top-1/2 -right-4 sm:-right-6 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1C150C] border border-[#3A2914] text-slate-200 hover:text-white flex items-center justify-center shadow-xl hover:scale-110 hover:border-[#FFB703]/60 transition-all z-20"
+                aria-label="Next Quote"
+              >
+                <Icon name="ChevronRight" className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 max-w-3xl mx-auto text-left">
+              {quotes.map((q, idx) => (
+                <div
+                  key={q.id}
+                  onClick={() => {
+                    soundEngine.playChime('glass');
+                    setActiveIndex(idx);
+                  }}
+                  className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                    idx === activeIndex
+                      ? 'bg-[#241A0F] border-[#FFB703]/50 shadow-lg shadow-[#FFB703]/10'
+                      : 'bg-[#18120A]/70 border-[#2A1E10] hover:border-[#3A2914]'
+                  }`}
+                >
+                  <span
+                    className="text-[10px] font-bold uppercase tracking-wider block mb-1"
+                    style={{ color: q.accentColor }}
+                  >
+                    {q.tag}
+                  </span>
+                  <p className="text-xs text-slate-300 font-serif line-clamp-2 italic">
+                    "{q.text}"
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      };
+
+      // --- Interactive Finale Component ---
+      const InteractiveFinale = ({ personalization, onOpenPersonalizeModal }) => {
+        const [flowerCount, setFlowerCount] = useState(1);
+        const [roseCount, setRoseCount] = useState(1);
+        const [hugCount, setHugCount] = useState(1);
+        const [showLetter, setShowLetter] = useState(false);
+        const [isLetterUnlocked, setIsLetterUnlocked] = useState(false);
+        const [showPasswordModal, setShowPasswordModal] = useState(false);
+        const [passwordInput, setPasswordInput] = useState('');
+        const [passwordError, setPasswordError] = useState('');
+        const [copiedLink, setCopiedLink] = useState(false);
+        const [roseMessage, setRoseMessage] = useState('');
+        const [hugMessage, setHugMessage] = useState('');
+
+        const rosePhrases = [
+          "Cheers to you! A sweet rose placed like a bookmark in our cozy story of care",
+          "A golden rose tucked into your favorite book for my Forever Partner!",
+          "Cheers! Sharing cozy reading moments, warm tea, and sweet love with you!",
+          "A flower of peace and quiet bookish happiness delivered straight to your heart!",
+          "Cheers! To sweet books, cozy chapters, and the most caring reading partner ever!"
+        ];
+
+        const hugPhrases = [
+          "Sending you the warmest, softest hug wrapped in cozy blankets and sweet care!",
+          "A tight bear hug for my Forever Partner while we read our favorite books!",
+          "Consider yourself wrapped in a giant, warm, unbreakable hug from Dua!",
+          "A cozy embrace full of peace, love, and sweet storybook magic!",
+          "Here is a gentle hug to remind you that you are deeply cared for, always!"
+        ];
+
+        const triggerPetalConfetti = (type) => {
+          try {
+            if (window.confetti) {
+              if (type === 'flower') {
+                window.confetti({
+                  particleCount: 90,
+                  spread: 100,
+                  origin: { y: 0.65 },
+                  colors: ['#FFB703', '#FFD166', '#FB8500', '#FFE6A7', '#F4A261']
+                });
+              } else if (type === 'rose') {
+                window.confetti({
+                  particleCount: 90,
+                  spread: 100,
+                  origin: { y: 0.65 },
+                  colors: ['#FF85A1', '#E63946', '#FFB703', '#F472B6', '#FFE6A7']
+                });
+              } else {
+                window.confetti({
+                  particleCount: 100,
+                  spread: 120,
+                  origin: { y: 0.65 },
+                  colors: ['#FF85A1', '#FFB703', '#FFD166', '#F472B6', '#FFFFFF', '#FB8500']
+                });
+              }
+            }
+          } catch (e) {
+            console.warn("Confetti error:", e);
+          }
+        };
+
+        const handleRaiseFlower = () => {
+          soundEngine.playChime('glass');
+          setFlowerCount((prev) => prev + 1);
+          triggerPetalConfetti('flower');
+        };
+
+        const handleGiveRose = () => {
+          soundEngine.playChime('heart');
+          setRoseCount((prev) => prev + 1);
+          const msg = rosePhrases[Math.floor(Math.random() * rosePhrases.length)];
+          setRoseMessage(msg);
+          triggerPetalConfetti('rose');
+        };
+
+        const handleSendHug = () => {
+          soundEngine.playChime('heart');
+          setHugCount((prev) => prev + 1);
+          const msg = hugPhrases[Math.floor(Math.random() * hugPhrases.length)];
+          setHugMessage(msg);
+          triggerPetalConfetti('hug');
+        };
+
+        const handleUnfoldClick = () => {
+          if (showLetter) {
+            setShowLetter(false);
+          } else if (isLetterUnlocked) {
+            soundEngine.playChime('unlock');
+            setShowLetter(true);
+          } else {
+            setPasswordInput('');
+            setPasswordError('');
+            setShowPasswordModal(true);
+          }
+        };
+
+        const handlePasswordSubmit = (e) => {
+          e.preventDefault();
+          const trimmed = passwordInput.trim();
+          if (trimmed.toLowerCase() === '16 august 2018') {
+            soundEngine.playChime('unlock');
+            setIsLetterUnlocked(true);
+            setShowLetter(true);
+            setShowPasswordModal(false);
+            setPasswordInput('');
+            setPasswordError('');
+            triggerPetalConfetti('flower');
+          } else {
+            soundEngine.playChime('lock');
+            setPasswordError('Incorrect password! Try "16 august 2018"');
+          }
+        };
+
+        const handleCopyShareLink = () => {
+          soundEngine.playChime('magic');
+          navigator.clipboard.writeText(window.location.href);
+          setCopiedLink(true);
+          setTimeout(() => setCopiedLink(false), 2500);
+        };
+
+        return (
+          <section className="py-16 sm:py-24 px-4 max-w-5xl mx-auto relative z-10 text-center space-y-16">
+            <div className="w-full flex items-center justify-center gap-4 text-[#FFB703]/50">
+              <div className="h-[1px] w-24 bg-gradient-to-r from-transparent to-[#FFB703]/40" />
+              <Icon name="Star" className="w-4 h-4 text-[#FFB703] animate-spin" style={{ animationDuration: '8s' }} />
+              <div className="h-[1px] w-24 bg-gradient-to-l from-transparent to-[#FFB703]/40" />
+            </div>
+
+            <div className="space-y-4 max-w-2xl mx-auto">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#241A0F] border border-[#FFB703]/40 text-[#FFB703] text-xs font-semibold uppercase tracking-widest shadow-xs">
+                <Icon name="Sparkles" className="w-3.5 h-3.5 text-[#FFB703]" />
+                <span>Warm Hug & Friendship Finale</span>
+              </div>
+              <h2 className="text-3xl sm:text-6xl font-serif font-bold text-slate-100">
+                A Celebration of Warm Hugs, Peace & Caring
+              </h2>
+              <p className="text-slate-300 text-sm sm:text-base font-sans font-light leading-relaxed">
+                Send a cozy virtual hug, raise a golden sunflower, cheers to offer a sweet rose, or unfold the secret handwritten letter.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+              <div className="bg-[#1D160E]/90 border border-[#3A2914] hover:border-[#FF85A1]/60 rounded-3xl p-6 space-y-4 flex flex-col items-center justify-between backdrop-blur-md shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div className="w-16 h-16 rounded-2xl bg-[#FF85A1]/15 border border-[#FF85A1]/40 flex items-center justify-center relative">
+                  <span className="text-3xl select-none">🤗</span>
+                  <Icon name="Heart" className="w-4 h-4 text-[#FF85A1] fill-[#FF85A1] absolute -top-1 -right-1 animate-pulse" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-lg font-serif font-bold text-amber-50">Send a Warm Hug</h3>
+                  <p className="text-xs text-amber-200/70 font-sans">
+                    Send a cozy, tight embrace full of care for {personalization.friendName || 'Hafsa'}.
+                  </p>
+                </div>
+                <button
+                  onClick={handleSendHug}
+                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF85A1] via-[#F472B6] to-[#FFB703] text-slate-950 font-bold font-sans text-xs sm:text-sm shadow-lg shadow-[#FF85A1]/20 hover:brightness-110 transition-all"
+                >
+                  Send Warm Hug ({hugCount} Hugs Sent)
+                </button>
+                {hugMessage && (
+                  <p className="text-xs text-[#FF85A1] font-serif italic animate-fadeIn">
+                    {hugMessage}
+                  </p>
+                )}
+              </div>
+
+              <div className="bg-[#1D160E]/90 border border-[#3A2914] hover:border-[#FFB703]/60 rounded-3xl p-6 space-y-4 flex flex-col items-center justify-between backdrop-blur-md shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div className="w-16 h-16 rounded-2xl bg-[#FFB703]/10 border border-[#FFB703]/30 flex items-center justify-center text-[#FFB703]">
+                  <svg viewBox="0 0 24 24" className="w-10 h-10 animate-bounce drop-shadow-[0_0_10px_rgba(255,183,3,0.5)]" fill="none">
+                    <circle cx="12" cy="4" r="2.2" fill="#FFB703" />
+                    <circle cx="12" cy="20" r="2.2" fill="#FFB703" />
+                    <circle cx="4" cy="12" r="2.2" fill="#FFB703" />
+                    <circle cx="20" cy="12" r="2.2" fill="#FFB703" />
+                    <circle cx="6.34" cy="6.34" r="2.2" fill="#FFD166" />
+                    <circle cx="17.66" cy="17.66" r="2.2" fill="#FFD166" />
+                    <circle cx="6.34" cy="17.66" r="2.2" fill="#FFD166" />
+                    <circle cx="17.66" cy="6.34" r="2.2" fill="#FFD166" />
+                    <circle cx="12" cy="12" r="5.5" fill="#FFB703" />
+                    <circle cx="12" cy="12" r="3.8" fill="#6B3410" stroke="#FFD166" strokeWidth="0.8" />
+                  </svg>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-lg font-serif font-bold text-amber-50">Raise a Flower</h3>
+                  <p className="text-xs text-amber-200/70 font-sans">
+                    Raise a golden flower into full bloom for {personalization.friendName || 'Hafsa'}.
+                  </p>
+                </div>
+                <button
+                  onClick={handleRaiseFlower}
+                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FFB703] to-[#FFD166] text-slate-950 font-bold font-sans text-xs sm:text-sm shadow-lg shadow-[#FFB703]/20 hover:brightness-110 transition-all"
+                >
+                  Raise Flower ({flowerCount} Raised)
+                </button>
+              </div>
+
+              <div className="bg-[#1D160E]/90 border border-[#3A2914] hover:border-[#FFD166]/60 rounded-3xl p-6 space-y-4 flex flex-col items-center justify-between backdrop-blur-md shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div className="w-16 h-16 rounded-2xl bg-[#FFB703]/10 border border-[#FFB703]/30 flex items-center justify-center text-[#FFB703] relative">
+                  <span className="text-3xl select-none">🌹</span>
+                  <Icon name="GlassWater" className="w-4 h-4 text-[#FFB703] absolute -top-1 -right-1" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-lg font-serif font-bold text-amber-50">Cheers & Rose</h3>
+                  <p className="text-xs text-amber-200/70 font-sans">
+                    Cheers and offer an enchanted rose of pure care.
+                  </p>
+                </div>
+                <button
+                  onClick={handleGiveRose}
+                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FFB703] via-[#FFD166] to-[#FF9F1C] text-slate-950 font-bold font-sans text-xs sm:text-sm shadow-lg shadow-[#FFB703]/20 hover:brightness-110 transition-all"
+                >
+                  Give Rose ({roseCount} Roses)
+                </button>
+                {roseMessage && (
+                  <p className="text-xs text-[#FFD166] font-serif italic animate-fadeIn">
+                    {roseMessage}
+                  </p>
+                )}
+              </div>
+
+              <div className="bg-[#1D160E]/90 border border-[#3A2914] hover:border-[#FFB703]/60 rounded-3xl p-6 space-y-4 flex flex-col items-center justify-between backdrop-blur-md shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div className="w-16 h-16 rounded-2xl bg-[#FFB703]/10 border border-[#FFB703]/30 flex items-center justify-center text-[#FFB703]">
+                  <Icon name="Mail" className="w-8 h-8" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-lg font-serif font-bold text-amber-50">Personal Letter</h3>
+                  <p className="text-xs text-amber-200/70 font-sans">
+                    Unfold the secret handwritten letter from {personalization.senderName && personalization.senderName !== 'Mohid' ? personalization.senderName : 'Dua'}.
+                  </p>
+                </div>
+                <button
+                  onClick={handleUnfoldClick}
+                  className="w-full py-3 rounded-2xl bg-[#3A2914] border border-[#FFB703]/40 text-[#FFB703] hover:text-white font-bold font-sans text-xs sm:text-sm hover:bg-[#FFB703]/20 transition-all flex items-center justify-center gap-2"
+                >
+                  <Icon name="Lock" className="w-4 h-4 text-[#FFB703]" />
+                  <span>{showLetter ? 'Hide Letter' : 'Unfold Letter'}</span>
+                </button>
+              </div>
+            </div>
+
+            {showPasswordModal && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
+                <div className="w-full max-w-md bg-[#18110A] border border-[#FFB703]/40 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl relative text-left">
+                  <button
+                    onClick={() => setShowPasswordModal(false)}
+                    className="absolute top-4 right-4 text-slate-400 hover:text-amber-100 transition-colors"
+                  >
+                    <Icon name="X" className="w-5 h-5" />
+                  </button>
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-2xl bg-[#FFB703]/10 border border-[#FFB703]/30 flex items-center justify-center text-[#FFB703] shrink-0">
+                      <Icon name="Lock" className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-serif font-bold text-amber-50">
+                        Enter Password to Unfold
+                      </h3>
+                      <p className="text-xs text-amber-200/70 font-sans">
+                        Enter the secret date password (e.g. 16 august 2018).
+                      </p>
+                    </div>
+                  </div>
+                  <form onSubmit={handlePasswordSubmit} className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-amber-100/90 mb-1.5">
+                        Password
+                      </label>
+                      <div className="relative">
+                        <input
+                          type="text"
+                          value={passwordInput}
+                          onChange={(e) => {
+                            setPasswordInput(e.target.value);
+                            setPasswordError('');
+                          }}
+                          placeholder="Enter password..."
+                          className="w-full px-4 py-3 pl-10 rounded-xl bg-[#22180E] border border-[#3A2914] text-amber-100 placeholder:text-amber-100/30 text-sm focus:outline-none focus:border-[#FFB703] focus:bg-[#281D11] transition-all"
+                          autoFocus
+                        />
+                        <Icon name="Key" className="w-4 h-4 text-[#FFB703] absolute left-3.5 top-3.5" />
+                      </div>
+                      {passwordError && (
+                        <p className="text-xs text-[#FF85A1] font-medium mt-2 animate-fadeIn">
+                          {passwordError}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-end gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowPasswordModal(false)}
+                        className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-amber-100 font-medium transition-colors"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFB703] via-[#FFD166] to-[#FF9F1C] text-slate-950 font-bold text-xs shadow-lg hover:brightness-110 transition-all flex items-center gap-1.5"
+                      >
+                        <Icon name="Lock" className="w-3.5 h-3.5" />
+                        <span>Unlock Letter</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {showLetter && (
+              <div className="max-w-3xl mx-auto sunflower-glass-card border-2 border-[#FFB703]/50 rounded-3xl p-8 sm:p-12 text-left relative shadow-2xl backdrop-blur-xl animate-fadeIn space-y-6 overflow-hidden">
+                <div className="flex items-center justify-between border-b border-[#FFB703]/20 pb-4 relative z-10">
+                  <div className="space-y-0.5">
+                    <span className="text-xs uppercase font-bold text-[#FFB703] tracking-widest flex items-center gap-1.5">
+                      <span>Golden Sunflower Letter</span>
+                    </span>
+                    <h4 className="text-3xl font-cursive text-[#FFE6A7] font-bold">
+                      Dear {personalization.friendName},
+                    </h4>
+                  </div>
+                  <button
+                    onClick={onOpenPersonalizeModal}
+                    className="text-xs text-amber-200/70 hover:text-[#FFB703] underline font-medium"
+                  >
+                    Edit Letter
+                  </button>
+                </div>
+                <div className="text-[#FFE6A7] font-handwriting text-2xl sm:text-3xl leading-relaxed space-y-4 whitespace-pre-line relative z-10">
+                  {personalization.customLetter ? (
+                    personalization.customLetter
+                  ) : (
+                    `Wsp Girlieee,
+    Aur sunao g kya hal chal,
+    Tumhein kya laga main tumhein bhul gaya?
+    Nah Girl.Never.
+    Main toh bass subha se yeh bana raha tha Again.
+    So Tysm To Be The Peace of my life. I Cant Find some one as good as you bruh.
+    Like how someone can be this good And Caring.
+    Everytime People Say Where The peace comes from My Heart Jus Remids me of you because of the thins we did.
+    I Am Sure in the crowd of people your Care And Happiness will Always glow like A Moon.
+    The peace i get .icant explain it in words.Tysm for being my friend.
+    I Loved every Thuing Of Yours. And i hope we will stay like this.
+    Idc what people say when friendship is true It Dosent matter what others say.
+    You are the kindest soul i can ever imagine Who can be this much Caring,Possesive And Protective like wow.
+    So Yeah u will be my friend everytime and Dont Forget I Care About u more than u think So Dont hesistate Okay?
+    Thank You For being the light of my Darkness`
+                  )}
+                </div>
+                <div className="pt-6 border-t border-[#FFB703]/20 flex items-center justify-between relative z-10">
+                  <span className="text-lg font-cursive font-semibold text-[#FF85A1]">
+                    Forever your friend, {personalization.senderName || 'Dua'}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-[#FFB703] text-sm font-sans font-medium">
+                    <Icon name="Heart" className="w-4 h-4 fill-[#FFB703] text-[#FFB703]" />
+                    <span>Happy Friendship Day!</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="pt-10 flex flex-wrap items-center justify-center gap-4 text-xs font-sans">
+              <button
+                onClick={handleCopyShareLink}
+                className="px-6 py-3 rounded-full bg-[#241A0F] border border-[#3A2914] text-amber-100 hover:text-white flex items-center gap-2 hover:border-[#FFB703]/60 transition-all shadow-lg font-medium"
+              >
+                {copiedLink ? (
+                  <>
+                    <Icon name="Check" className="w-4 h-4 text-emerald-400" />
+                    <span className="text-emerald-400 font-bold">Card Link Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Icon name="Share2" className="w-4 h-4 text-[#FFB703]" />
+                    <span>Share Card with {personalization.friendName}</span>
+                  </>
+                )}
+              </button>
+              <button
+                onClick={onOpenPersonalizeModal}
+                className="px-6 py-3 rounded-full bg-gradient-to-r from-[#FFB703] via-[#FFD166] to-[#FF9F1C] text-slate-950 font-bold flex items-center gap-2 shadow-lg hover:brightness-110 transition-all"
+              >
+                <Icon name="Sparkles" className="w-4 h-4 text-amber-950" />
+                <span>Personalize Card Details</span>
+              </button>
+            </div>
+          </section>
+        );
+      };
+
+      // --- Audio Player Component ---
+      const AudioPlayer = () => {
+        const [isPlaying, setIsPlaying] = useState(false);
+        const [trackName, setTrackName] = useState(soundEngine.getCurrentTrackName());
+
+        const toggleAudio = () => {
+          const active = soundEngine.toggleAmbient((name) => setTrackName(name));
+          setIsPlaying(active);
+          soundEngine.playChime('magic');
+        };
+
+        const nextTrack = () => {
+          soundEngine.cycleTrack((name) => setTrackName(name));
+          soundEngine.playChime('glass');
+        };
+
+        return (
+          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#131628]/80 backdrop-blur-md border border-[#2A304D]/60 px-4 py-2.5 rounded-full shadow-2xl transition-all hover:border-[#FFB703]/40 group">
+            <button
+              onClick={toggleAudio}
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+                isPlaying
+                  ? 'bg-gradient-to-r from-[#FFB703] to-[#FF85A1] text-slate-950 shadow-lg shadow-[#FFB703]/20 animate-pulse'
+                  : 'bg-[#1e243b] text-slate-300 hover:text-white hover:bg-[#28304e]'
+              }`}
+              title={isPlaying ? 'Pause Ambient Sound' : 'Play Soothing Ambient Chords'}
+            >
+              {isPlaying ? <Icon name="Volume2" className="w-4 h-4" /> : <Icon name="VolumeX" className="w-4 h-4" />}
+            </button>
+            <div className="hidden sm:flex flex-col max-w-[140px]">
+              <span className="text-[10px] uppercase tracking-wider text-[#FFB703] font-medium flex items-center gap-1">
+                <Icon name="Sparkles" className="w-3 h-3 animate-spin" style={{ animationDuration: '6s' }} />
+                {isPlaying ? 'Playing Mood' : 'Sound Atmosphere'}
+              </span>
+              <span className="text-xs text-slate-200 truncate font-medium">
+                {trackName}
+              </span>
+            </div>
+            {isPlaying && (
+              <div className="flex items-end gap-0.5 h-3 px-1">
+                <div className="w-0.5 bg-[#FFB703] animate-bounce h-full" style={{ animationDelay: '0ms' }} />
+                <div className="w-0.5 bg-[#FF85A1] animate-bounce h-2/3" style={{ animationDelay: '150ms' }} />
+                <div className="w-0.5 bg-[#A29BFE] animate-bounce h-full" style={{ animationDelay: '300ms' }} />
+              </div>
+            )}
+            <button
+              onClick={nextTrack}
+              className="text-slate-400 hover:text-[#FFB703] p-1 transition-colors"
+              title="Switch Melody Mood"
+            >
+              <Icon name="SkipForward" className="w-4 h-4" />
+            </button>
+          </div>
+        );
+      };
+
+      // --- Roaming Sunflower Component ---
+      const RoamingSunflower = ({ personalization }) => {
+        const [timeLeft, setTimeLeft] = useState(0); // set to 0 for immediate bloomed access or 60 for countdown
+        const [showNotice, setShowNotice] = useState(false);
+
+        const handleSunflowerClick = () => {
+          soundEngine.playChime('unlock');
+          try {
+            if (window.confetti) {
+              window.confetti({
+                particleCount: 80,
+                spread: 100,
+                origin: { y: 0.5 },
+                colors: ['#FFB703', '#FFD166', '#FB8500', '#FFE6A7', '#F472B6']
+              });
+            }
+          } catch (e) {
+            console.warn(e);
+          }
+        };
+
+        return (
+          <div
+            className="fixed bottom-20 left-8 z-40 cursor-pointer animate-float"
+            onClick={handleSunflowerClick}
+          >
+            <div className="relative group flex flex-col items-center">
+              <div className="whitespace-nowrap bg-gradient-to-r from-[#FFB703] to-[#FF85A1] text-slate-950 font-bold text-xs px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 mb-2">
+                <Icon name="Sparkles" className="w-3.5 h-3.5" />
+                <span>Bloomed Sunflower!</span>
+              </div>
+              <div className="p-3 bg-[#1F170C] border-2 border-[#FFB703] rounded-full shadow-2xl hover:scale-110 transition-transform">
+                <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
+                  <circle cx="12" cy="4" r="2.2" fill="#FFB703" />
+                  <circle cx="12" cy="20" r="2.2" fill="#FFB703" />
+                  <circle cx="4" cy="12" r="2.2" fill="#FFB703" />
+                  <circle cx="20" cy="12" r="2.2" fill="#FFB703" />
+                  <circle cx="6.34" cy="6.34" r="2.2" fill="#FFD166" />
+                  <circle cx="17.66" cy="17.66" r="2.2" fill="#FFD166" />
+                  <circle cx="6.34" cy="17.66" r="2.2" fill="#FFD166" />
+                  <circle cx="17.66" cy="6.34" r="2.2" fill="#FFD166" />
+                  <circle cx="12" cy="12" r="5.5" fill="#FFB703" />
+                  <circle cx="12" cy="12" r="3.8" fill="#6B3410" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // --- Personalize Modal Component ---
+      const PersonalizeModal = ({ isOpen, onClose, personalization, onSave }) => {
+        const [friendName, setFriendName] = useState(personalization.friendName);
+        const [senderName, setSenderName] = useState(personalization.senderName);
+        const [nickname, setNickname] = useState(personalization.nickname);
+        const [customLetter, setCustomLetter] = useState(personalization.customLetter);
+
+        if (!isOpen) return null;
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          soundEngine.playChime('magic');
+          onSave({
+            friendName: friendName.trim() || 'Hafsa',
+            senderName: senderName.trim() || 'Dua',
+            nickname: nickname.trim(),
+            customLetter: customLetter.trim(),
+            specialYear: 'Forever'
+          });
+          onClose();
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
+            <div className="w-full max-w-lg bg-[#18110A] border border-[#FFB703]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+              <button
+                onClick={onClose}
+                className="absolute top-4 right-4 text-slate-400 hover:text-amber-100 transition-colors"
+              >
+                <Icon name="X" className="w-5 h-5" />
+              </button>
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#241A0F] border border-[#FFB703]/40 text-[#FFB703] text-xs font-semibold">
+                  <Icon name="Sparkles" className="w-3.5 h-3.5 text-[#FFB703]" />
+                  <span>Card Customizer</span>
+                </div>
+                <h3 className="text-2xl font-serif font-bold text-amber-50">
+                  Personalize Friendship Card
+                </h3>
+                <p className="text-xs text-amber-200/70 font-sans">
+                  Customize the names and handwritten letter to make this card truly unique.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-amber-100/90 mb-1">
+                      Friend's Name
+                    </label>
+                    <input
+                      type="text"
+                      value={friendName}
+                      onChange={(e) => setFriendName(e.target.value)}
+                      placeholder="e.g. Hafsa"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#22180E] border border-[#3A2914] text-amber-100 placeholder:text-amber-100/30 text-sm focus:outline-none focus:border-[#FFB703] focus:bg-[#281D11] transition-all"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-amber-100/90 mb-1">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="e.g. Dua"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#22180E] border border-[#3A2914] text-amber-100 placeholder:text-amber-100/30 text-sm focus:outline-none focus:border-[#FFB703] focus:bg-[#281D11] transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-amber-100/90 mb-1">
+                    Nickname / Term of Endearment (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={nickname}
+                    onChange={(e) => setNickname(e.target.value)}
+                    placeholder="e.g. Forever Partner"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#22180E] border border-[#3A2914] text-amber-100 placeholder:text-amber-100/30 text-sm focus:outline-none focus:border-[#FFB703] focus:bg-[#281D11] transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-amber-100/90 mb-1">
+                    Custom Handwritten Letter
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={customLetter}
+                    onChange={(e) => setCustomLetter(e.target.value)}
+                    placeholder="Write a heartfelt personal message for your best friend..."
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#22180E] border border-[#3A2914] text-amber-100 placeholder:text-amber-100/30 text-sm focus:outline-none focus:border-[#FFB703] focus:bg-[#281D11] resize-none transition-all"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-amber-100 font-medium transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FFB703] via-[#FFD166] to-[#FF9F1C] text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg hover:brightness-110 transition-all"
+                  >
+                    <Icon name="Save" className="w-4 h-4" />
+                    <span>Save & Apply Card</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        );
+      };
+
+      // --- Main Application Component ---
+      function App() {
+        const [unlocked, setUnlocked] = useState(false);
+        const [isModalOpen, setIsModalOpen] = useState(false);
+        const [activeSection, setActiveSection] = useState('quotes');
+
+        const defaultLetter = `So yawr here iam writing this for uh idk this will work or not but agar tumhe ye pasand aya tha toh ofc mene ye karna he tha uh are the greatest blessing I ve got from Allah im damn lucky to have uh you were always there whenever I needed uh whenever I felt like I m not loved uh made me feel so so loved and special tbh I always want to be with uh no matter hum kitna kam bat karein ya distance between us we are connected by hearts so our bond will stay same forever no matter what love u so much and miss u even more
+
+idk how to put it in words that how much uh mean to me but tbh uh are the bestest part of mah life im damn lucky to have u in it like iyk mujhe nahi ata express karna but im trying yawr in this moment im missing uh so much like what if im surrounded by so much people but i want uh by my side like i want u forever i don t know kuch bhi hojayi like kuch bhi but tumhe ma nahi chor sakti ye bat ma soch bhi nahi sakti yawrr uh were always there whenever i needed uh but im so sorry for not being enough for uh jo ke mujhe pata ha main kabhi nahi ban saki ek perfect dost but still im trying to keep uh forever by mah side idk how much mistakes I ve made but uh never left my side jiske liye main khud ko bht lucky samjhti hun idk this is not enough but love you so much and miss you too much fr`;
+
+        const [personalization, setPersonalization] = useState(() => {
+          try {
+            const saved = localStorage.getItem('friendship_card_settings');
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              return {
+                ...parsed,
+                friendName: parsed.friendName || "Hafsa",
+                senderName: (!parsed.senderName || parsed.senderName === "Mohid" || parsed.senderName === "Me") ? "Dua" : parsed.senderName,
+                nickname: parsed.nickname || "Forever Partner",
+                customLetter: parsed.customLetter || defaultLetter
+              };
+            }
+          } catch (e) {
+            console.warn("Could not read localStorage:", e);
+          }
+          return {
+            friendName: "Hafsa",
+            senderName: "Dua",
+            nickname: "Forever Partner",
+            customLetter: defaultLetter,
+            specialYear: "Forever"
+          };
+        });
+
+        const handleSavePersonalization = (updated) => {
+          setPersonalization(updated);
+          try {
+            localStorage.setItem('friendship_card_settings', JSON.stringify(updated));
+          } catch (e) {
+            console.warn("Could not write localStorage:", e);
+          }
+        };
+
+        const handleUnlock = () => {
+          setUnlocked(true);
+          setTimeout(() => {
+            const el = document.getElementById('quotes');
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth' });
+            }
+          }, 100);
+        };
+
+        const handleNavigate = (sectionId) => {
+          if (sectionId === 'top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          setActiveSection(sectionId);
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        };
+
+        return (
+          <div className="min-h-screen w-full bg-[#0B0D17] text-slate-100 font-sans relative selection:bg-[#FF85A1]/30 selection:text-[#FF85A1]">
+            <BackgroundStars interactive={true} />
+            <SunflowerMoon />
+            
+            <NavigationHeader
+              unlocked={unlocked}
+              onLock={() => setUnlocked(false)}
+              onOpenModal={() => setIsModalOpen(true)}
+              personalization={personalization}
+              activeSection={activeSection}
+              onNavigate={handleNavigate}
+            />
+
+            <main className="relative pt-16">
+              {!unlocked ? (
+                <CoverScreen
+                  onUnlock={handleUnlock}
+                  personalization={personalization}
+                  onOpenPersonalizeModal={() => setIsModalOpen(true)}
+                />
+              ) : (
+                <div className="space-y-12 animate-fadeIn">
+                  <div className="text-center pt-8 px-4 max-w-3xl mx-auto space-y-2">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#B45309] bg-amber-100 px-3 py-1 rounded-full border border-amber-300 shadow-xs inline-block">
+                      Unlocked Friendship Journey
+                    </span>
+                    <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-100">
+                      Welcome to Our Shared Universe
+                    </h1>
+                    <p className="text-xs sm:text-sm text-slate-300 font-sans">
+                      Dedicated to <span className="text-[#FF85A1] font-semibold">{personalization.friendName}</span>
+                    </p>
+                  </div>
+
+                  <div id="quotes">
+                    <NarrativeQuotes personalization={personalization} />
+                  </div>
+
+                  <div id="finale">
+                    <InteractiveFinale
+                      personalization={personalization}
+                      onOpenPersonalizeModal={() => setIsModalOpen(true)}
+                    />
+                  </div>
+                </div>
+              )}
+            </main>
+
+            <AudioPlayer />
+            <RoamingSunflower personalization={personalization} />
+
+            <PersonalizeModal
+              isOpen={isModalOpen}
+              onClose={() => setIsModalOpen(false)}
+              personalization={personalization}
+              onSave={handleSavePersonalization}
+            />
+
+            <footer className="py-8 text-center text-xs text-slate-400 font-sans border-t border-amber-900/40 relative z-10 bg-amber-950/20">
+              <p>Crafted with love for Friendship Day {new Date().getFullYear()}</p>
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
